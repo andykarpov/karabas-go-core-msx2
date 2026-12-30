@@ -254,6 +254,7 @@ kg_mcu2 #(
 	.ENABLE_IMG(1),      // the disk drive (slot 0), Nextor (slot 6)
 	.IMG_OUT_LATENCY(3),
 	.ENABLE_RTC(1),      // the clock registers (rtc_mode 0, eeprom_bank 4): msx2_rtc, the time and the CMOS
+	.RTC_FIFO_AW(8),     // 256 writes wait for the mcu: the CMOS banks 2, 3 (26 nibbles) in one go
 	.ENABLE_AUX(1),      // the state of the frame buffer and the reset of the machine (AT+KARABAS=debug:1)
 	.ENABLE_FT(1),
 	.ENABLE_SD2(1)
@@ -277,7 +278,7 @@ kg_mcu2 #(
 	.JOY_L(joy_l16), .JOY_R(joy_r16), .JOY_WR(),
 	.PS2_CMD(16'h0000), .PS2_CMD_WR(1'b0),
 
-	.LD_KIND(ld_kind), .LD_SLOT(ld_slot), .LD_SIZE(), .LD_START(ld_start), .LD_ACTIVE(ld_active), .LD_END(),
+	.LD_KIND(ld_kind), .LD_SLOT(ld_slot), .LD_SIZE(), .LD_EXT(), .LD_START(ld_start), .LD_ACTIVE(ld_active), .LD_END(),
 	.LD_ADDR(ld_addr), .LD_DATA(ld_data), .LD_WR(ld_wr), .LD_READY(1'b1),
 
 	.OSD_WR(osd_wr), .OSD_WADDR(osd_waddr), .OSD_WDATA(osd_wdata), .OSD_EN(osd_en),
@@ -292,6 +293,10 @@ kg_mcu2 #(
 	.IMG_WP(img_wp), .IMG_PHYS_WR(img_phys_wr), .IMG_PHYS(img_phys), .IMG_FLUSH(), .FDD_CHNG_WR(), .FDD_CHNG(),
 	.FDD_CHNG_REQ(1'b0), .FDD_CHNG_DS(2'd0), .IMG_ACTIVE(),   // no DSKCHG: the disk ROM finds a disk change itself
 
+	.BK_MOUNT(1'b0), .BK_FLUSHED(1'b0), .BK_SLOT(3'd0), .BK_SIZE(32'd0), .BK_KIND(8'd0), .BK_RESULT(8'd0),
+	.RPC_A(11'd0), .RPC_WE(1'b0), .RPC_WD(8'd0), .RPC_RD(),
+	.HDD_CE(1'b0), .HDD_CMD_REQ(1'b0), .HDD_DAT_REQ(1'b0), .HDD_CDDA_REQ(1'b0), .HDD_DATA_IN(16'd0),
+	.HDD_ADDR(), .HDD_DATA_OUT(), .HDD_WR(), .HDD_STATUS_WR(), .HDD_DATA_WR(), .HDD_DATA_RD(), .HDD_CDDA_WR(),
 	.PORT_OUT_DATA(), .PORT_OUT_WR(), .PORT_OUT_READY(4'b1111), .PORT_IN_DATA(32'd0), .PORT_IN_WR(4'd0),
 	.PORT_CFG(128'd0), .PORT_IN_FULL(), .PORT_STAT(), .PORT_STAT_WR(),
 	.RTC_A(rtc_a), .RTC_DI(rtc_di), .RTC_CS(rtc_cs), .RTC_WR_N(rtc_wr_n), .RTC_DO(rtc_do),
